@@ -1,0 +1,54 @@
+# Filled in by IndustrialClaw's System (ae-support `link`): every field id below is a URL parameter.
+# Field ids are a contract with ae_support.py; renaming one empties that field in every link already handed out.
+name: IndustrialClaw 回報 / Report
+description: 由 IndustrialClaw System 預先填好的問題回報。送出前請檢查並刪除任何私密內容。
+labels: [ae-auto]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        這份回報由裝置上的 System 預先填好。**送出前請逐欄檢查**：這個 repo 是公開的，請刪掉密碼、token、客戶資料、IP 與主機名稱。
+        This report was pre-filled on the device. The repository is public: remove anything private before submitting.
+  - type: input
+    id: type
+    attributes:
+      label: Type
+      description: bug / how-to / question
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: 想做什麼 / Goal
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 實際發生什麼 / What happened
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: 環境 / Environment
+      render: text
+  - type: input
+    id: error
+    attributes:
+      label: 錯誤碼 / Error
+      description: CODE (component)
+  - type: textarea
+    id: log
+    attributes:
+      label: Log（已遮蔽 / redacted）
+      render: text
+  - type: textarea
+    id: analysis
+    attributes:
+      label: System 的分析 / Analysis
+  - type: input
+    id: fingerprint
+    attributes:
+      label: Fingerprint
+      description: 用來合併重複的回報，請勿修改 / Used to merge duplicates; do not edit.
