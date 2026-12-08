@@ -1,5 +1,7 @@
 # IndustrialClaw AE
 
+English | [繁體中文](README.zh-TW.md)
+
 The System on an IndustrialClaw device uses this repository for two things:
 
 1. **Answering how-to questions.** Each device downloads the `main` branch once an hour and searches `docs/**/*.md` together with the help pages built into the device.

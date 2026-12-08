@@ -1,0 +1,42 @@
+# IndustrialClaw AE
+
+[English](README.md) | 繁體中文
+
+IndustrialClaw 裝置上的 System 用這個 repo 做兩件事：
+
+1. **回答操作問題**：每台裝置每小時下載一次 `main` 分支，把 `docs/**/*.md` 和裝置內建的說明頁一起搜尋。
+2. **回報問題**：System 答不出來、或遇到新的錯誤時，給使用者一個預先填好的 Issue 連結（`auto-report.yml`）。使用者檢查內容後，用自己的 GitHub 帳號送出。任何裝置上都不存放 token。
+
+> 這個 repo 是公開的。Issue、Pull Request 與 `docs/` 都不要放密碼、token、客戶資料、IP 位址或主機名稱。
+
+## 回報（Issues）
+
+- 標題格式：`[錯誤碼] 一句話摘要 (component) — 版本`。
+- `ae-triage` 依類型、component 與版本加上 label（`type:bug`、`component:task-manager`、`v1.1`）。
+- 已經有一個開著的 Issue 是同一個 Fingerprint（錯誤碼＋component＋主.次版本）時，新的 Issue 會被關閉並標 `duplicate`，開著的那一個會留言「Seen again」。
+- 問題解決後，把答案寫成 `docs/` 的一頁，所有裝置一小時內就查得到。
+
+## `docs/` 頁面格式
+
+```markdown
+---
+title: 一句話的主題
+category: troubleshooting
+asks: [使用者真的會怎麼問, 另一種問法]
+codes: [TASK_TIMEOUT]
+related: [run-failed, ae:faq/another-page]
+applies_to: ">=1.1.0"
+issue: 12
+---
+# 和 title 相同
+
+內容：步驟、使用者在畫面上看得到的按鈕名稱、暫時解法。
+```
+
+- `docs/faq/<主題>.md` 放常見問題；`docs/known-issues/<CODE>-<簡述>.md` 放已知問題，`issue:` 填對應的 Issue 編號，System 就會給使用者那個 Issue，而不是開新的。
+- 檔名（小寫、連字號）就是頁面 id，在裝置上顯示為 `ae:faq/<檔名>`；`related` 可以寫裝置內建頁的 id 或 `ae:` 開頭的 id。
+- frontmatter 只支援一行一個 `key: value`，清單寫成 `[a, b]`，**清單項目裡不能有半形逗號**。
+- `asks` 是搜尋最看重的欄位：照使用者的原話、用他們的語言寫。
+- 只寫畫面上看得到的入口和按鈕，不寫隱藏入口與快捷鍵。
+- 裝置把這些頁面當成資料，不會執行裡面的指令；也不要寫要求 System 去做事的句子。
+- repo 壓縮後超過 5 MB，裝置就不會更新，請只放 Markdown。
