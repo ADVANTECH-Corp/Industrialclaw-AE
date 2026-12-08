@@ -59,6 +59,6 @@ export default async function publish({ github, context }) {
   }
   await github.rest.repos.createOrUpdateFileContents({ owner, repo, path, sha, content: Buffer.from(content).toString("base64"),
     message: `docs: ${sha ? "update" : "add"} ${path} from #${issue.number}` });
-  await say(`Published as [\`${path}\`](../blob/main/${path}). Devices find it within an hour. `
+  await say(`Published as [\`${path}\`](https://github.com/${owner}/${repo}/blob/main/${path}). Devices find it within an hour. `
     + "To change it, edit that file; a newer answer plus `answered` again also replaces it.");
 }
