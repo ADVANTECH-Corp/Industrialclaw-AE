@@ -1,0 +1,55 @@
+# Traditional Chinese twin of auto-report.yml: ae_support.py links here when the report text has Chinese in it.
+# Keep the field ids identical to auto-report.yml (they are the link's URL parameters); the labels are the
+# headings .github/scripts/triage.mjs reads.
+name: IndustrialClaw 問題回報
+description: 由 IndustrialClaw System 預先填好的問題回報。送出前請逐欄檢查，刪除任何私密內容。
+labels: [ae-auto]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        這份回報由你裝置上的 System 預先填好。**這個 repo 是公開的，請逐欄檢查**，送出前刪掉密碼、token、客戶資料、IP 位址與主機名稱。
+  - type: input
+    id: type
+    attributes:
+      label: 類型
+      description: bug / how-to / question
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: 想做什麼
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 實際發生什麼
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: 環境
+      render: text
+  - type: input
+    id: error
+    attributes:
+      label: 錯誤碼
+      description: CODE (component)
+  - type: textarea
+    id: log
+    attributes:
+      label: Log（已遮蔽）
+      render: text
+  - type: textarea
+    id: analysis
+    attributes:
+      label: System 的分析
+      description: System 查到了什麼、已經試過哪些做法。
+  - type: input
+    id: fingerprint
+    attributes:
+      label: Fingerprint
+      description: 用來合併重複的回報，請勿修改。

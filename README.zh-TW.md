@@ -11,6 +11,7 @@ IndustrialClaw 裝置上的 System 用這個 repo 做兩件事：
 
 ## 回報（Issues）
 
+- 兩張欄位相同的表單：`auto-report.yml`（英文）與 `auto-report-zh-tw.yml`（繁體中文）。回報內容有中文時，裝置會連到中文表單。
 - 標題格式：`[錯誤碼] 一句話摘要 (component) — 版本`。
 - `ae-triage` 依類型、component 與版本加上 label（`type:bug`、`component:task-manager`、`v1.1`）。
 - 已經有一個開著的 Issue 是同一個 Fingerprint（錯誤碼＋component＋主.次版本）時，新的 Issue 會被關閉並標 `duplicate`，開著的那一個會留言「Seen again」。

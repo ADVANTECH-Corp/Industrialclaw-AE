@@ -5,6 +5,8 @@ import triage, { parse } from "./triage.mjs";
 const body = (fp) => `### Type\n\nbug\n\n### Goal\n\nRun a Task\n\n### Environment\n\n\`\`\`text\nVERSION 1.1.0\nBUILD_ID x\n\`\`\`\n\n### Error\n\nTASK_TIMEOUT (task-manager)\n\n### Fingerprint\n\n${fp}\n`;
 assert.deepEqual(parse(body("fp:1b80b933")), { fingerprint: "fp:1b80b933", labels: ["type:bug", "component:task-manager", "v1.1"] });
 assert.deepEqual(parse("### Fingerprint\n\nfp:XYZ; rm -rf /\n"), { fingerprint: null, labels: [] });
+const zh = "### 類型\n\nhow-to\n\n### 環境\n\n```text\nVERSION 1.2.3\n```\n\n### 錯誤碼\n\nUNKNOWN_ERROR (dashboard)\n\n### Fingerprint\n\nfp:0123abcd\n";
+assert.deepEqual(parse(zh), { fingerprint: "fp:0123abcd", labels: ["type:how-to", "component:dashboard", "v1.2"] });
 assert.deepEqual(parse(undefined), { fingerprint: null, labels: [] });
 
 const calls = [];

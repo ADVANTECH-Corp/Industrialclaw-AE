@@ -1,9 +1,9 @@
 // ae-triage: label an auto-report and fold a repeat into the open Issue with the same fingerprint.
 // The Issue body is untrusted text from anyone: it is only matched with regexes here, never run or
-// passed to a shell.
+// passed to a shell. Headings are the field labels of auto-report.yml and auto-report-zh-tw.yml.
 const FINGERPRINT = /^###\s*Fingerprint\s*\n+\s*(fp:[0-9a-f]{8})\s*$/m;
-const ERROR = /^###\s*Error\s*\n+\s*[A-Z][A-Z0-9_]*\s*\(([a-z0-9]+(?:-[a-z0-9]+)*)\)\s*$/m;
-const TYPE = /^###\s*Type\s*\n+\s*(bug|how-to|question)\s*$/m;
+const ERROR = /^###\s*(?:Error|錯誤碼)\s*\n+\s*[A-Z][A-Z0-9_]*\s*\(([a-z0-9]+(?:-[a-z0-9]+)*)\)\s*$/m;
+const TYPE = /^###\s*(?:Type|類型)\s*\n+\s*(bug|how-to|question)\s*$/m;
 const VERSION = /^VERSION\s+(\d+)\.(\d+)/m;
 
 export function parse(body) {
