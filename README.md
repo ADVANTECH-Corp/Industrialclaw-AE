@@ -13,7 +13,7 @@ The System on an IndustrialClaw device uses this repository for two things:
 
 - Two forms with the same fields: `auto-report.yml` (English) and `auto-report-zh-tw.yml` (Traditional Chinese). A device links to the Chinese form when the report text contains Chinese.
 - Title format: `[ERROR_CODE] one-line summary (component) — version`.
-- `ae-triage` labels each report by type, component and version (`type:bug`, `component:task-manager`, `v1.1`).
+- `ae-triage` labels each report by type, component and version (`type:bug`, `component:task-manager`, `v0.4`).
 - When an open Issue already has the same Fingerprint (error code + component + major.minor version), the new Issue is closed as `duplicate` and the open one gets a "Seen again" comment.
 - Once a problem is solved, write the answer as a page in `docs/`: every device can find it within an hour.
 
@@ -26,7 +26,7 @@ category: troubleshooting
 asks: [how a person actually asks it, another way to ask it]
 codes: [TASK_TIMEOUT]
 related: [run-failed, ae:faq/another-page]
-applies_to: ">=1.1.0"
+applies_to: ">=0.4.0-dev"
 issue: 12
 ---
 # Same as title

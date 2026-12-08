@@ -10,7 +10,7 @@ body:
       value: |
         The System on your device pre-filled this report. **This repository is public: review every field** and remove passwords, tokens, customer data, IP addresses and host names before submitting.
   - type: input
-    id: type
+    id: report_type
     attributes:
       label: Type
       description: bug / how-to / question

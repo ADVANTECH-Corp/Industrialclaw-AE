@@ -10,7 +10,7 @@ body:
       value: |
         這份回報由你裝置上的 System 預先填好。**這個 repo 是公開的，請逐欄檢查**，送出前刪掉密碼、token、客戶資料、IP 位址與主機名稱。
   - type: input
-    id: type
+    id: report_type
     attributes:
       label: 類型
       description: bug / how-to / question
