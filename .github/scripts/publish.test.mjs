@@ -14,11 +14,12 @@ assert.match(faq.content, /^---\ntitle: How do I add a model\? — injected: x\n
 const calls = [];
 const rest = (name) => async (args) => { calls.push([name, args]); if (name === "getContent") throw Object.assign(new Error(), { status: 404 }); };
 const github = { rest: { issues: { listComments: 0, createComment: rest("createComment") },
-  repos: { getContent: rest("getContent"), createOrUpdateFileContents: rest("put") } },
-  paginate: async () => [{ author_association: "MEMBER", user: { type: "User" }, body: "old" },
-    { author_association: "NONE", user: { type: "User" }, body: "reporter" },
-    { author_association: "MEMBER", user: { type: "Bot" }, body: "Seen again" },
-    { author_association: "COLLABORATOR", user: { type: "User" }, body: "the answer" }] };
+  repos: { getContent: rest("getContent"), createOrUpdateFileContents: rest("put"),
+    getCollaboratorPermissionLevel: async ({ username }) => ({ data: { permission: username === "ae" ? "admin" : "read" } }) } },
+  paginate: async () => [{ user: { login: "ae", type: "User" }, body: "old" },
+    { user: { login: "ae", type: "User" }, body: "the answer" },
+    { user: { login: "github-actions[bot]", type: "Bot" }, body: "Seen again" },
+    { user: { login: "reporter", type: "User" }, body: "reporter's last word" }] };
 await publish({ github, context: { repo: { owner: "o", repo: "r" }, payload: { issue: { number: 8, title: "Q", body: "" } } } });
 assert.deepEqual(calls.map(([name]) => name), ["getContent", "put", "createComment"]);
 assert.match(Buffer.from(calls[1][1].content, "base64").toString(), /\n\nthe answer\n/);

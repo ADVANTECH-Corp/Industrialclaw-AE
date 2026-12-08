@@ -2,7 +2,9 @@
 // within an hour. The page is the reporter's question (title, Goal) plus the last answer a
 // maintainer wrote in the Issue. Only a maintainer can add the label, so they decide what is
 // published; the reporter's text is still untrusted and only lands in frontmatter after cleaning.
-const MAINTAINER = new Set(["OWNER", "MEMBER", "COLLABORATOR"]);
+// A maintainer is whoever can write to this repo. Not author_association: with the workflow's token a
+// private org member reads as CONTRIBUTOR, and the first live answer (#3) was refused as no answer.
+const MAINTAINER = new Set(["admin", "maintain", "write"]);
 
 function section(body, ...names) {
   const text = String(body ?? "").replace(/\r\n/g, "\n");
@@ -34,7 +36,16 @@ export default async function publish({ github, context }) {
   const { owner, repo } = context.repo;
   const issue = context.payload.issue;
   const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: issue.number, per_page: 100 });
-  const answer = comments.filter((c) => MAINTAINER.has(c.author_association) && c.user?.type !== "Bot").at(-1);
+  const can = new Map();
+  let answer;
+  for (const comment of comments.filter((c) => c.user?.type !== "Bot").reverse()) {
+    const username = comment.user.login;
+    if (!can.has(username)) {
+      const { data } = await github.rest.repos.getCollaboratorPermissionLevel({ owner, repo, username });
+      can.set(username, MAINTAINER.has(data.permission));
+    }
+    if (can.get(username)) { answer = comment; break; }
+  }
   const say = (body) => github.rest.issues.createComment({ owner, repo, issue_number: issue.number, body });
   if (!answer) return say("No maintainer answer to publish: write the answer as a comment, then remove and add `answered` again.");
   const { path, content } = render(issue, answer.body);
